@@ -1,0 +1,10 @@
+<header class="site-header">
+        <button type="button" class="wordmark" (click)="store.scrollToTop()">morrow<span>market</span></button>
+        <label class="search-field"><span aria-hidden="true">⌕</span><input aria-label="Search products" placeholder="Search products" [value]="store.search()" (input)="store.search.set($any($event.target).value)">@if(store.search()){<button aria-label="Clear search" (click)="store.search.set('')">×</button>}</label>
+        <div class="header-tools">
+          <button class="saved-toggle" [class.selected]="store.showSavedOnly()" aria-label="Show saved items" (click)="store.toggleSavedView()">♡<span class="tool-label">Saved</span>@if(store.savedCount()){<i>{{ store.savedCount() }}</i>}</button>
+          <button class="account-toggle" [attr.aria-label]="store.currentUser() ? 'Sign out '+store.currentUser()!.name : 'Sign in'" (click)="store.currentUser() ? store.signOut() : store.openAuth()"><span class="account-icon">♙</span><span class="account-label">{{ store.currentUser()?.name || 'Account' }}</span></button>
+          @if(store.isAdmin() || store.isManager()){<button class="manage-toggle" (click)="store.adminOpen.set(!store.adminOpen())">{{ store.adminOpen() ? 'Close manager' : 'Manage store' }}</button>}
+          <button class="bag-toggle" aria-label="Open cart" (click)="store.cartOpen.set(true)"><svg class="bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Cart</span><b>{{ store.cartCount() }}</b></button>
+        </div>
+      </header>

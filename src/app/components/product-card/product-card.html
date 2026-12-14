@@ -1,0 +1,15 @@
+<article class="product-card">
+  <div class="product-image" [style.background-color]="product.color">
+    <img [src]="product.image" [alt]="product.name" loading="lazy">
+    <button class="favorite-button" [class.saved]="saved" [attr.aria-label]="saved ? 'Remove from saved items' : 'Save item'" (click)="favorite.emit(product.id)">{{ saved ? '♥' : '♡' }}</button>
+    <span *ngIf="product.badge" class="product-badge">{{ product.badge }}</span>
+  </div>
+  <div class="product-meta">
+    <span class="product-category">{{ product.category }}</span>
+    <h3>{{ product.name }}</h3>
+    <div class="product-rating" aria-label="Product rating"><span>★★★★☆</span><small>{{ product.rating }} · {{ product.reviews }} reviews</small></div>
+    <p>{{ product.detail }}</p>
+    <strong class="product-price">{{ product.price | currency:'USD':'symbol':'1.0-0' }}</strong>
+    <div class="product-actions"><button type="button" (click)="quickView.emit(product)">Quick view</button><button type="button" class="quick-add" (click)="addToBag.emit(product)">Add to bag <span>＋</span></button></div>
+  </div>
+</article>

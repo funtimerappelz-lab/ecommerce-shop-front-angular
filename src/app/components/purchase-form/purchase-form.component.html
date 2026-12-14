@@ -1,0 +1,91 @@
+<div class="modal-backdrop" (click)="close.emit()">
+  <section
+    class="checkout-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-title"
+    (click)="$event.stopPropagation()">
+
+    <button
+      class="modal-close"
+      aria-label="Close checkout"
+      (click)="close.emit()">×</button>
+
+    <p class="eyebrow">ALMOST YOURS</p>
+
+    <h2 id="checkout-title">A few details.</h2>
+
+    <p class="checkout-intro">
+      Your total today is <b>{{ money(total) }}</b>.
+      This is a demo checkout; no payment will be taken.
+    </p>
+
+    <form (submit)="$event.preventDefault(); placeOrder.emit()">
+
+      <div class="checkout-fields">
+
+        <label>
+          Full name
+          <input
+            autocomplete="name"
+            required
+            placeholder="Jamie Morgan"
+            [value]="checkoutName"
+            (input)="updateName($any($event.target).value)">
+        </label>
+
+        <label>
+          Email
+          <input
+            type="email"
+            autocomplete="email"
+            required
+            placeholder="you@example.com"
+            [value]="checkoutEmail"
+            (input)="updateEmail($any($event.target).value)">
+        </label>
+
+        <label class="wide-field">
+          Street address
+          <input
+            autocomplete="street-address"
+            required
+            placeholder="12 Garden Street"
+            [value]="checkoutAddress"
+            (input)="updateAddress($any($event.target).value)">
+        </label>
+
+        <label>
+          City
+          <input
+            autocomplete="address-level2"
+            required
+            placeholder="Brooklyn"
+            [value]="checkoutCity"
+            (input)="updateCity($any($event.target).value)">
+        </label>
+
+        <label>
+          Postal code
+          <input
+            autocomplete="postal-code"
+            required
+            placeholder="11211"
+            [value]="checkoutPostal"
+            (input)="updatePostal($any($event.target).value)">
+        </label>
+
+      </div>
+
+      <button
+        class="button dark-button checkout-button"
+        type="submit"
+        [disabled]="orderSubmitting">
+
+        {{ orderSubmitting ? 'Preparing your order…' : 'Place demo order' }}
+        <span>→</span>
+      </button>
+
+    </form>
+  </section>
+</div>

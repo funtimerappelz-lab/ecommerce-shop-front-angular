@@ -1,0 +1,34 @@
+<article class="cart-line">
+  <div class="cart-thumb" [style.background-color]="line.product.color">
+    <img [src]="line.product.image" [alt]="line.product.name">
+  </div>
+
+  <div class="cart-line-copy">
+    <span>{{ line.product.category }}</span>
+    <b>{{ line.product.name }}</b>
+    <strong>{{ money(line.product.price) }}</strong>
+
+    <div class="quantity-control">
+      <button
+        [attr.aria-label]="'Remove one ' + line.product.name"
+        (click)="changeQuantity(-1)">
+        −
+      </button>
+
+      <span>{{ line.quantity }}</span>
+
+      <button
+        [attr.aria-label]="'Add one ' + line.product.name"
+        (click)="changeQuantity(1)">
+        ＋
+      </button>
+    </div>
+  </div>
+
+  <button
+    class="remove-line"
+    [attr.aria-label]="'Remove ' + line.product.name"
+    (click)="removeLine()">
+    ×
+  </button>
+</article>

@@ -1,0 +1,86 @@
+<div class="modal-backdrop" (click)="close.emit()">
+  <section
+    class="auth-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-title"
+    (click)="$event.stopPropagation()">
+
+    <button
+      class="modal-close"
+      aria-label="Close account window"
+      (click)="close.emit()">×</button>
+
+    <p class="eyebrow">MORROW MARKET</p>
+
+    <h2 id="auth-title">
+      {{ authMode === 'create' ? 'Create account' : 'Sign in' }}
+    </h2>
+
+    <p class="auth-intro">
+      {{ authMode === 'create'
+        ? 'New accounts start as customers.'
+        : 'Use your account to continue.' }}
+    </p>
+
+    @if(authMode === 'signin'){
+      <p class="demo-login">
+        Demo admin: <b>admin@morrow.market</b> / <b>morrow-admin</b>
+      </p>
+    }
+
+    <form (submit)="$event.preventDefault(); authenticate.emit()">
+
+      <label class="auth-name-field" [hidden]="authMode !== 'create'">
+        Full name
+        <input
+          autocomplete="name"
+          [required]="authMode === 'create'"
+          placeholder="Your name"
+          [value]="authName"
+          (input)="updateName($any($event.target).value)">
+      </label>
+
+      <label>
+        Email address
+        <input
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          [value]="authEmail"
+          (input)="updateEmail($any($event.target).value)">
+      </label>
+
+      <label>
+        Password
+        <input
+          type="password"
+          required
+          minlength="4"
+          autocomplete="current-password"
+          placeholder="At least 4 characters"
+          [value]="authPassword"
+          (input)="updatePassword($any($event.target).value)">
+      </label>
+
+      @if(authMessage){
+        <p class="auth-message" role="alert">
+          {{ authMessage }}
+        </p>
+      }
+
+      <button class="button dark-button auth-submit" type="submit">
+        {{ authMode === 'create' ? 'Create account' : 'Sign in' }}
+        <span>→</span>
+      </button>
+    </form>
+
+    <button class="auth-switch" (click)="switchMode.emit()">
+      {{ authMode === 'create'
+        ? 'Already registered? Sign in'
+        : 'Create customer account' }}
+    </button>
+
+  </section>
+</div>

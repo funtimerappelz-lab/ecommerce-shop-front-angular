@@ -1,0 +1,23 @@
+<div class="order-success">
+  <span class="success-mark">✓</span>
+
+  <p class="eyebrow">ORDER CONFIRMED</p>
+
+  <h2>Thank you, {{ customerName.split(' ')[0] }}.</h2>
+
+  <p>
+    Your order <b>{{ orderId }}</b> is saved in this demo shop.
+    A confirmation would be sent to {{ customerEmail }}.
+  </p>
+
+  <div class="success-total">
+    <span>Order total</span>
+    <b>{{ money(orderTotal) }}</b>
+  </div>
+
+  <button
+    class="button dark-button checkout-button"
+    (click)="continueShopping.emit()">
+    Back to the shop
+  </button>
+</div>
